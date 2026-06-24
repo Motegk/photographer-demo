@@ -20,8 +20,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--black); font-family: "Manrope", Arial, sans-serif; }
+html { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+body { max-width: 100%; margin: 0; overflow-x: hidden; background: var(--paper); color: var(--black); font-family: "Manrope", Arial, sans-serif; }
 body:has(dialog[open]) { overflow: hidden; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -105,7 +105,18 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
 .price-list h3 { margin: 0; font-size: 19px; }
 .price-list p { margin: 0; color: #666661; font-size: 13px; }
 .price-list strong { white-space: nowrap; font-family: "Prata", Georgia, serif; font-size: 23px; font-weight: 400; }
+.price-choice { display: grid; justify-items: end; gap: 10px; }
+.price-choice button { min-height: 38px; padding: 0 16px; border: 1px solid var(--black); background: transparent; color: var(--black); cursor: pointer; font-size: 12px; font-weight: 700; }
+.price-choice button:hover { background: var(--black); color: white; }
 .price-note { margin: 24px 0 0; color: #777772; font-size: 12px; }
+
+.faq { background: white; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { position: relative; padding: 24px 48px 24px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.faq-list summary::after { position: absolute; top: 17px; right: 3px; color: var(--red); content: "+"; font-size: 26px; font-weight: 400; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list p { max-width: 720px; margin: 0; padding: 0 48px 24px 0; color: #666661; line-height: 1.7; }
 
 .contact { text-align: center; background: var(--green); color: white; }
 .contact h2 { font-size: clamp(48px, 7vw, 94px); }
@@ -153,16 +164,16 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
   .hero { min-height: 780px; align-items: flex-start; }
   .hero > img { object-position: 63% center; }
   .hero-overlay { background: linear-gradient(90deg, rgba(5,5,5,.78), rgba(5,5,5,.2)), linear-gradient(0deg, rgba(5,5,5,.72), transparent 65%); }
-  .hero-content { width: auto; margin: 0 20px; padding-top: 195px; }
-  h1 { font-size: 58px; }
+  .hero-content { width: calc(100% - 32px); margin: 0 16px; padding-top: 195px; }
+  h1 { font-size: clamp(46px, 16vw, 56px); overflow-wrap: normal; word-break: normal; }
   .hero-content > p:not(.eyebrow) { font-size: 16px; line-height: 1.55; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 20px; }
   .hero-meta { left: 20px; right: 20px; bottom: 28px; justify-content: space-between; gap: 9px; font-size: 9px; }
   .scroll-hint { display: none; }
-  .section { padding: 76px 20px; }
+  .section { width: 100%; padding: 76px 16px; }
   .section-heading { margin-bottom: 42px; }
-  h2 { font-size: 42px; }
-  .approach-intro h2 { font-size: 36px; hyphens: auto; overflow-wrap: break-word; }
+  h2 { font-size: clamp(34px, 11vw, 41px); overflow-wrap: normal; word-break: normal; }
+  .approach-intro h2 { font-size: clamp(32px, 10vw, 36px); hyphens: none; overflow-wrap: normal; }
   .portfolio-grid { grid-template-columns: 1fr; gap: 16px; }
   .portfolio-item.portrait, .portfolio-item.landscape, .portfolio-item.detail { height: auto; aspect-ratio: 4 / 5; }
   .portfolio-item.landscape { aspect-ratio: 3 / 2; }
@@ -172,6 +183,8 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
   .price-list article { align-items: flex-start; flex-direction: column; }
   .price-list article > div { grid-template-columns: 26px 1fr; gap: 13px; }
   .price-list article p { grid-column: 2; line-height: 1.55; }
+  .price-choice { width: 100%; justify-items: stretch; }
+  .price-choice button { width: 100%; }
   .site-footer { align-items: flex-start; flex-direction: column; }
   .booking-dialog { padding: 32px 22px; }
   .booking-dialog h2 { font-size: 33px; }
@@ -231,7 +244,7 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
       <div class="section-heading">
         <div>
           <p class="kicker">Избранные истории</p>
-          <h2>Не позировать.<br>Просто быть.</h2>
+          <h2>Не позировать<br>Просто быть</h2>
         </div>
         <p>Помогаю выбрать место, образ и настроение, но оставляю в кадре воздух для живых моментов. Нажмите на фотографию, чтобы рассмотреть её ближе.</p>
       </div>
@@ -255,7 +268,7 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
     <section class="approach section" id="approach">
       <div class="approach-intro">
         <p class="kicker light">Как всё проходит</p>
-        <h2>Спокойная съёмка без требования «уметь фотографироваться».</h2>
+        <h2>Спокойная съёмка, даже если вы не любите позировать</h2>
       </div>
       <ol class="steps">
         <li><span>01</span><div><strong>Знакомимся</strong><p>Обсуждаем вашу идею, настроение и то, где фотографии будут жить дальше.</p></div></li>
@@ -271,7 +284,7 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
       </div>
       <div class="about-copy">
         <p class="kicker">За камерой</p>
-        <h2>Внимание к человеку важнее идеальной позы.</h2>
+        <h2>Внимание к человеку важнее идеальной позы</h2>
         <p>Я люблю честный свет, движение и небольшие несовершенства, из которых складывается память. На съёмке можно волноваться, смеяться и не знать, куда деть руки — это моя работа, а не ваша.</p>
         <button class="inline-action" type="button" data-open-booking>Рассказать о своей идее →</button>
       </div>
@@ -286,25 +299,37 @@ h2 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.08; }
       <div class="price-list">
         <article>
           <div><span>01</span><h3>Личный портрет</h3><p>До 1,5 часов · помощь с образом · 50 фотографий</p></div>
-          <strong>7 000 ₽</strong>
+          <div class="price-choice"><strong>7 000 ₽</strong><button type="button" data-book-format="Личный портрет">Выбрать</button></div>
         </article>
         <article>
           <div><span>02</span><h3>История пары</h3><p>До 2 часов · прогулка или домашняя съёмка · 70 фотографий</p></div>
-          <strong>9 000 ₽</strong>
+          <div class="price-choice"><strong>9 000 ₽</strong><button type="button" data-book-format="История пары">Выбрать</button></div>
         </article>
         <article>
           <div><span>03</span><h3>Семейный день</h3><p>До 2 часов · до 5 человек · 80 фотографий</p></div>
-          <strong>11 000 ₽</strong>
+          <div class="price-choice"><strong>11 000 ₽</strong><button type="button" data-book-format="Семейная съёмка">Выбрать</button></div>
         </article>
       </div>
       <p class="price-note">Студия, визажист и аренда дополнительной техники оплачиваются отдельно при необходимости.</p>
     </section>
 
+    <section class="faq section">
+      <div class="section-heading">
+        <div><p class="kicker">Перед съёмкой</p><h2>Ответы без долгой переписки</h2></div>
+        <p>Раскрывающиеся ответы показывают, что на сайте можно удобно объяснить условия и подготовить клиента.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>Поможете выбрать место и образ?</summary><p>Да. После бронирования я предложу несколько локаций и помогу собрать одежду из того, что уже есть у вас.</p></details>
+        <details><summary>Когда будут готовы фотографии?</summary><p>Готовая серия приходит в персональной онлайн-галерее в течение двух недель после съёмки.</p></details>
+        <details><summary>Можно заказать подарочный сертификат?</summary><p>Да. Сертификат можно оформить на любой формат и отправить в электронном виде.</p></details>
+      </div>
+    </section>
+
     <section class="contact section" id="contact">
       <p class="kicker light">Свободные даты</p>
-      <h2>Давайте сохраним<br>вашу историю.</h2>
+      <h2>Давайте сохраним<br>вашу историю</h2>
       <p>Расскажите, какую съёмку вы представляете. Я отвечу с вариантами дат и помогу собрать идею.</p>
-      <button class="primary-action inverted" type="button" data-open-booking>Обсудить съёмку</button>
+      <button class="primary-action inverted" type="button" data-open-booking>Проверить свободные даты</button>
     </section>
   </main>
 
@@ -365,12 +390,19 @@ mobileNav.querySelectorAll('a').forEach((link) => {
   });
 });
 
+const openBooking = (format = '') => {
+  bookingForm.hidden = false;
+  formSuccess.hidden = true;
+  if (format) bookingForm.elements.format.value = format;
+  bookingDialog.showModal();
+};
+
 document.querySelectorAll('[data-open-booking]').forEach((button) => {
-  button.addEventListener('click', () => {
-    bookingForm.hidden = false;
-    formSuccess.hidden = true;
-    bookingDialog.showModal();
-  });
+  button.addEventListener('click', () => openBooking());
+});
+
+document.querySelectorAll('[data-book-format]').forEach((button) => {
+  button.addEventListener('click', () => openBooking(button.dataset.bookFormat));
 });
 
 document.querySelector('.close-dialog').addEventListener('click', () => bookingDialog.close());
@@ -400,6 +432,15 @@ document.querySelector('.close-lightbox').addEventListener('click', () => lightb
 
 lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
+});
+
+document.querySelectorAll('.faq-list details').forEach((item) => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    document.querySelectorAll('.faq-list details').forEach((other) => {
+      if (other !== item) other.open = false;
+    });
+  });
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
